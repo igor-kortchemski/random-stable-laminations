@@ -1,0 +1,381 @@
+# Metadata of the formalization, schema v0.4.
+version: v0.4
+project:
+  name: Random stable laminations of the disk
+  description: >-
+    Lean 4 formalization of every numbered statement of "Random stable
+    laminations of the disk" by Igor Kortchemski. A critical offspring
+    distribution μ satisfying (H_θ), 1 < θ ≤ 2, codes Boltzmann random
+    dissections of a polygon, which are laminations of the disk. Six results are
+    compared with a Mathlib-only statement file: the Boltzmann dissections
+    converge in distribution, for the Hausdorff topology on compact subsets of
+    the closed disk, to the Brownian lamination when θ = 2 and to the θ-stable
+    lamination coded by the normalized excursion of the spectrally positive
+    θ-stable Lévy process when 1 < θ < 2 (Theorem 3.1); the chord relations
+    defined by first return of the Lévy excursion and by its height process
+    coincide almost surely (Theorem 4.5); and, almost surely, the set of chord
+    endpoints on the circle has Hausdorff dimension 1 − 1/θ, the stable
+    lamination has Hausdorff dimension 2 − 1/θ, and the closure of the union of
+    its faces meets the circle in a set of dimension 1/θ when θ < 2 (Theorem
+    5.1). The repository also proves the other numbered statements, from the
+    polygon dissections and their coding by trees and paths (Section 1) to the
+    Brownian and stable laminations (Section 2), the approximation by jump
+    chords (Section 3) and the height process at jump times (Section 4).
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR]
+  msc2020: [60G52, 60J80, 60F17, 05C05, 28A80]
+sources:
+  - title: Random stable laminations of the disk
+    authors: [Igor Kortchemski]
+    id: arXiv:1106.0271v4
+    type: paper
+    location: https://arxiv.org/abs/1106.0271v4
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Published as Ann. Probab. 42 (2014), no. 2, 725–759,
+      doi:10.1214/12-AOP799, with the same numbering of results. The paper is
+      not redistributed in this repository and is not covered by the code
+      license. Corrections to the paper are listed in FORMALIZATION_REPORT.md.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: uses
+    note: >-
+      The random-trees library by Igor Kortchemski (Apache-2.0), a Lake Git
+      dependency pinned at v1.0.1, commit 3fe0ebb65a83f140bcdc288df6a00d659476cba3.
+      Its BGW.Laminations layer already treats this paper (convergence of
+      Boltzmann dissections, the identity of the Lévy and height chord
+      relations, the dimension theorems); this repository states every
+      numbered result in the paper's form and proves it, often from the
+      library. The Challenge restates the library definitions it needs with
+      Mathlib imports only.
+status:
+  scope: >-
+    The compared targets, listed in comparator.json and restated in
+    Challenge.lean, are Theorem 3.1 (StableLaminations.theorem_3_1_brownian and
+    StableLaminations.theorem_3_1_stable), Theorem 4.5
+    (StableLaminations.theorem_4_5) and Theorem 5.1
+    (StableLaminations.theorem_5_1_endpoints,
+    StableLaminations.theorem_5_1_lamination and
+    StableLaminations.theorem_5_1_faces). The Challenge imports only Mathlib and
+    restates every definition these statements reach. Its deliberate holes,
+    excluded from the counts below, are the six statements, 57 construction
+    facts used inside definitions, and the metric space instance of the
+    Skorokhod space D, whose distance is fixed to the J1 distance by the
+    additional compared theorem BGW.Skorokhod.dist_eq_j1Dist. The repository
+    proves all 56 Lean statements of the numbered results of the paper
+    (Definitions 1.1 to 2.13, Propositions, Lemmas, Remarks 2.6, 2.8, 3.2, 4.3
+    and Theorem 3.3, as listed in FORMALIZATION_REPORT.md), together with the
+    two cases of (H_θ) of Section 1 and the almost sure identifications at
+    θ = 2 needed to read Theorems 3.1 and 5.1; remarks with no mathematical
+    claim have no Lean statement.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: StableLaminations.theorem_3_1_brownian
+      file: StableLaminations/Statements.lean
+      comparator_config: comparator.json
+    - declaration: StableLaminations.theorem_3_1_stable
+      file: StableLaminations/Statements.lean
+      comparator_config: comparator.json
+    - declaration: StableLaminations.theorem_4_5
+      file: StableLaminations/Statements.lean
+      comparator_config: comparator.json
+    - declaration: StableLaminations.theorem_5_1_endpoints
+      file: StableLaminations/Statements.lean
+      comparator_config: comparator.json
+    - declaration: StableLaminations.theorem_5_1_lamination
+      file: StableLaminations/Statements.lean
+      comparator_config: comparator.json
+    - declaration: StableLaminations.theorem_5_1_faces
+      file: StableLaminations/Statements.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      framework: AI coding agents with a coordinating agent
+      tool_setup: >-
+        Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.0.1. Statements
+        were drafted, read back and audited by agents and approved by the
+        author before proof work, then fixed. Every proof was checked against
+        these statements, and the proofs were re-audited by agents other than
+        their authors.
+      prompting_notes: >-
+        Formalize every numbered statement of the paper, preserving hypotheses,
+        quantifiers and boundary cases; when a printed statement or argument is
+        faulty, record the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, the author of the paper. Agent audits are not
+    human peer review, and no human line-by-line review of the proofs is
+    claimed.
+fidelity:
+  divergences: >-
+    Maximality in Definition 2.2 and Proposition 2.5 is read as maximality of
+    the chord family, since the literal reading (maximal for inclusion among
+    laminations) makes Proposition 2.5 false. The map φ of Lemma 1.9 is
+    represented by its unique inverse coder. The coupling of Section 3.2 is a
+    hypothesis predicate, with a proof that such a coupling exists. Some
+    hypotheses of Propositions 3.4, 3.5 and Lemmas 3.6 to 3.8 are kept as
+    printed but unused. The boundary point at time t is exp(-2iπt), so the
+    polygon dissections of the library are the complex conjugates of the
+    paper's, with the same Boltzmann laws. Hypothesis (H_θ) is the
+    domain-of-attraction formulation, and Theorem 3.1 is stated along sequences
+    of admissible sizes. Errors found in the paper's proofs of Theorems 4.5 and
+    5.1, and typographical errors, are recorded in FORMALIZATION_REPORT.md; no
+    statement of Theorem 3.1, 4.5 or 5.1 is changed by them.
+review:
+  status: agent-audited; statements approved by the author; proofs kernel-checked, not human-reviewed
+  notes: >-
+    The statements had independent agent audits against the source and blind
+    read-backs of the main theorems, then the author's approval. Sealed proofs
+    were re-audited by agents other than their authors. A local run of the
+    Comparator tools (statement comparison, axiom check, leanchecker and NanoDa
+    replay) passed; the official Palomar preflight has not been run; CI has not
+    run yet.
+alignment:
+  namespace: StableLaminations
+  statements:
+    - source: 'Definition 1.1'
+      lean: StableLaminations.definition_1_1_dissection, StableLaminations.definition_1_1_faces
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Combinatorial dissections correspond bijectively to the geometric dissections of P_{n+1}; faces (next-dart orbits) to components of the complement in the polygon, with deg as the number of surrounding sides'
+    - source: 'Definition 1.2'
+      lean: StableLaminations.definition_1_2
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Plane trees are the paper''s Ulam–Harris trees'
+    - source: 'Definition 1.3'
+      lean: StableLaminations.definition_1_3
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Galton–Watson law'
+    - source: 'Proposition 1.4'
+      lean: StableLaminations.proposition_1_4_i, StableLaminations.proposition_1_4_ii
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: ' (see FORMALIZATION_REPORT.md)'
+    - source: 'Definition 1.6'
+      lean: StableLaminations.definition_1_6
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Height process, Łukasiewicz path'
+    - source: 'Proposition 1.7'
+      lean: StableLaminations.proposition_1_7_i, StableLaminations.proposition_1_7_ii
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: '(ii) read with s_i (typo, see Corrections)'
+    - source: 'Proposition 1.8'
+      lean: StableLaminations.proposition_1_8
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Dissection coded by a path'
+    - source: 'Lemma 1.9'
+      lean: StableLaminations.lemma_1_9
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: ' (see FORMALIZATION_REPORT.md)'
+    - source: 'Proposition 2.1'
+      lean: StableLaminations.proposition_2_1
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Chaumont''s identification'
+    - source: 'Definition 2.2'
+      lean: StableLaminations.definition_2_2
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Maximality is in proposition_2_5 (see FORMALIZATION_REPORT.md)'
+    - source: 'Definition 2.4'
+      lean: StableLaminations.definition_2_4
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Brownian excursion and ~'
+    - source: 'Proposition 2.5'
+      lean: StableLaminations.proposition_2_5
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Maximality read as maximality of the chord family (see FORMALIZATION_REPORT.md)'
+    - source: 'Remark 2.6'
+      lean: StableLaminations.remark_2_6
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Faces of L(e) are triangles; circle in L(e)'
+    - source: 'Definition 2.7'
+      lean: StableLaminations.definition_2_7
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Relation ≃^Z'
+    - source: 'Remark 2.8'
+      lean: StableLaminations.remark_2_8
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Remark on ≃^Z'
+    - source: 'Proposition 2.9'
+      lean: StableLaminations.proposition_2_9
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'L(Z) is a lamination under (H1)–(H4)'
+    - source: 'Proposition 2.10'
+      lean: StableLaminations.proposition_2_10
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'X^exc satisfies (H0)–(H4)'
+    - source: 'Definition 2.11'
+      lean: StableLaminations.definition_2_11
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'The θ-stable lamination'
+    - source: 'Proposition 2.12'
+      lean: StableLaminations.proposition_2_12
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Hypothesis (α, β) ≠ (0, 1) kept as in the paper'
+    - source: 'Definition 2.13'
+      lean: StableLaminations.definition_2_13
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Relation symmetrised with the diagonal'
+    - source: 'Proposition 2.14'
+      lean: StableLaminations.proposition_2_14
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Approximation by jump chords'
+    - source: 'Proposition 2.15'
+      lean: StableLaminations.proposition_2_15
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'L(X^exc) is the closure of jump chords'
+    - source: 'Theorem 3.1'
+      lean: StableLaminations.theorem_3_1_brownian, StableLaminations.theorem_3_1_stable
+      module: StableLaminations.Statements
+      status: proved
+      note: 'Along sequences of admissible sizes; see FORMALIZATION_REPORT.md'
+    - source: 'Section 1 (cases of (H_θ))'
+      lean: StableLaminations.hTheta_of_finiteVariance, StableLaminations.hTheta_of_tail
+      module: StableLaminations.Statements
+      status: proved
+      note: 'The paper''s description of (H_θ); see FORMALIZATION_REPORT.md'
+    - source: 'Remark 3.2 (i)'
+      lean: StableLaminations.remark_3_2_i, StableLaminations.remark_3_2_i_limit
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Law of P^μ_n is uniform on triangulations of P_{n+1}; limit from Theorem 3.1'
+    - source: 'Remark 3.2 (ii)'
+      lean: StableLaminations.remark_3_2_ii, StableLaminations.remark_3_2_ii_limit
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Uniform dissections'
+    - source: 'Theorem 3.3'
+      lean: StableLaminations.theorem_3_3_i, StableLaminations.theorem_3_3_ii
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Admissible n → ∞'
+    - source: 'Section 3.2 (coupling)'
+      lean: StableLaminations.exists_isLeafSkorokhodCoupling
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: ' (see FORMALIZATION_REPORT.md)'
+    - source: 'Proposition 3.4'
+      lean: StableLaminations.proposition_3_4
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: ' (see FORMALIZATION_REPORT.md)'
+    - source: 'Proposition 3.5'
+      lean: StableLaminations.proposition_3_5
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: ' (see FORMALIZATION_REPORT.md)'
+    - source: 'Lemma 3.6'
+      lean: StableLaminations.lemma_3_6
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Not stated in the library (only a private lemma) (see FORMALIZATION_REPORT.md)'
+    - source: 'Lemma 3.7'
+      lean: StableLaminations.lemma_3_7
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: ' (see FORMALIZATION_REPORT.md)'
+    - source: 'Lemma 3.8'
+      lean: StableLaminations.lemma_3_8
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: ' (see FORMALIZATION_REPORT.md)'
+    - source: 'Lemma 3.9'
+      lean: StableLaminations.lemma_3_9
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Faces are open convex; Γ not a singleton, 1 ∉ Γ'
+    - source: 'Proposition 3.10'
+      lean: StableLaminations.proposition_3_10
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Faces and jump times'
+    - source: 'Proposition 4.1'
+      lean: StableLaminations.proposition_4_1
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Stated for X (law stableLocalLaw)'
+    - source: 'Proposition 4.2'
+      lean: StableLaminations.proposition_4_2
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Pairs of equal height'
+    - source: 'Remark 4.3'
+      lean: StableLaminations.remark_4_3_i, StableLaminations.remark_4_3_ii
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Parts (1) and (2)'
+    - source: 'Proposition 4.4'
+      lean: StableLaminations.proposition_4_4
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Cardinality of classes'
+    - source: 'Theorem 4.5'
+      lean: StableLaminations.theorem_4_5
+      module: StableLaminations.Statements
+      status: proved
+      note: 'Route differs from the written proof (see FORMALIZATION_REPORT.md)'
+    - source: 'Theorem 5.1'
+      lean: StableLaminations.theorem_5_1_endpoints
+      module: StableLaminations.Statements
+      status: proved
+      note: 'Coded set A (see FORMALIZATION_REPORT.md)'
+    - source: 'Theorem 5.1'
+      lean: StableLaminations.theorem_5_1_lamination
+      module: StableLaminations.Statements
+      status: proved
+      note: 'dim L(X^exc) = 2 − 1/θ'
+    - source: 'Theorem 5.1'
+      lean: StableLaminations.theorem_5_1_faces
+      module: StableLaminations.Statements
+      status: proved
+      note: 'Faces: dim(V̄ ∩ 𝕊¹) = 1/θ'
+    - source: 'Theorem 5.1 and Theorem 3.1 at θ = 2 (identification)'
+      lean: StableLaminations.brownian_compacts_ae
+      module: StableLaminations.Statements
+      status: proved
+      note: 'Needed to read Theorem 3.1 and Theorem 5.1 at θ = 2'
+    - source: 'Theorem 5.1 and Theorem 3.1 at θ = 2 (identification)'
+      lean: StableLaminations.brownian_codedEndpoints_ae
+      module: StableLaminations.Statements
+      status: proved
+      note: 'Coded endpoint sets agree a.s.'
+    - source: 'Proposition 5.3'
+      lean: StableLaminations.proposition_5_3
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Hausdorff and upper Minkowski dimension'
+    - source: 'Lemma 5.4'
+      lean: StableLaminations.lemma_5_4
+      module: StableLaminations.StatementsAux
+      status: proved
+      note: 'Hausdorff and upper Minkowski dimension'
+acknowledgements: >-
+  Lean, Mathlib and the random-trees library.

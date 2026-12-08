@@ -1,0 +1,74 @@
+name: Lean build and axiom check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+        with:
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: true
+          swap-storage: false
+          tool-cache: false
+      - uses: leanprover/lean-action@bd5cb0b830eda614ce3fc186d8429b9409b16c47
+        with:
+          build: 'true'
+          use-mathlib-cache: 'true'
+          test: 'false'
+          lint: 'false'
+      - name: Build the library and the Solution with warnings as errors
+        run: lake build --wfail StableLaminations Solution
+      - name: Elaborate the Challenge (its sorries are deliberate holes)
+        run: lake build Challenge
+      - name: Check the axioms of the 56 numbered declarations
+        run: |
+          set -euo pipefail
+          names="
+            hTheta_of_finiteVariance hTheta_of_tail theorem_3_1_brownian theorem_3_1_stable
+            theorem_4_5 brownian_compacts_ae brownian_codedEndpoints_ae theorem_5_1_endpoints
+            theorem_5_1_lamination theorem_5_1_faces definition_1_1_dissection
+            definition_1_1_faces definition_1_2 definition_1_3 proposition_1_4_i definition_1_6
+            proposition_1_7_i proposition_1_7_ii proposition_1_8 proposition_1_4_ii lemma_1_9
+            proposition_2_1 definition_2_2 definition_2_4 proposition_2_5 remark_2_6
+            definition_2_7 remark_2_8 proposition_2_9 proposition_2_10 definition_2_11
+            proposition_2_12 definition_2_13 proposition_2_14 proposition_2_15 remark_3_2_i
+            remark_3_2_i_limit remark_3_2_ii remark_3_2_ii_limit theorem_3_3_i theorem_3_3_ii
+            exists_isLeafSkorokhodCoupling proposition_3_4 proposition_3_5 lemma_3_6 lemma_3_7
+            lemma_3_8 lemma_3_9 proposition_3_10 proposition_4_1 proposition_4_2 remark_4_3_i
+            remark_4_3_ii proposition_4_4 proposition_5_3 lemma_5_4
+            "
+          {
+            echo 'import StableLaminations'
+            for n in $names; do echo "#print axioms StableLaminations.$n"; done
+          } > "$RUNNER_TEMP/Axioms.lean"
+          lake env lean "$RUNNER_TEMP/Axioms.lean" 2>&1 | tee "$RUNNER_TEMP/axioms.log"
+          python3 -I - "$RUNNER_TEMP/axioms.log" 56 <<'EOF'
+          import re
+          import sys
+
+          text = open(sys.argv[1], encoding="utf-8").read()
+          expected = int(sys.argv[2])
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          found = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text)
+          found += [(n, "") for n in re.findall(r"'([^']+)' does not depend on any axioms", text)]
+          bad = [n for n, axs in found if not {a.strip() for a in axs.split(",") if a.strip()} <= allowed]
+          if bad or len(found) != expected:
+              sys.exit(f"axiom check failed: {len(found)} of {expected} declarations reported; outside {sorted(allowed)}: {bad}")
+          print(f"{expected} declarations use only {sorted(allowed)}")
+          EOF
+
+# This workflow builds and checks axioms; it is not a Comparator run or a Palomar preflight.

@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "Random stable laminations of the disk: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/random-stable-laminations
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - random laminations
+  - stable Lévy processes
+  - Boltzmann dissections
+abstract: >-
+  Lean 4 formalization of "Random stable laminations of the disk" by Igor
+  Kortchemski (arXiv:1106.0271v4). Every numbered statement of the paper is
+  stated in the paper's form and proved, often from the random-trees library;
+  the main results are the convergence of Boltzmann dissections to the
+  Brownian and stable laminations (Theorem 3.1), the identity of the two chord
+  relations (Theorem 4.5) and the Hausdorff dimensions (Theorem 5.1). The
+  proofs use only the axioms propext, Classical.choice and Quot.sound.
+  Produced with AI assistance; the Lean kernel checks the proofs.
+references:
+  - type: article
+    title: Random stable laminations of the disk
+    authors:
+      - family-names: Kortchemski
+        given-names: Igor
+    journal: Annals of Probability
+    volume: 42
+    issue: "2"
+    year: 2014
+    start: 725
+    end: 759
+    doi: 10.1214/12-AOP799
+    url: https://doi.org/10.1214/12-AOP799
