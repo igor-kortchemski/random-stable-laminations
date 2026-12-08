@@ -18,7 +18,7 @@ Links: [statements](StableLaminations/Statements.lean) ·
 
 ## Main results
 
-Boltzmann dissections of the polygon, coded by a critical offspring distribution $\mu$ satisfying
+Boltzmann dissections of the polygon, coded by a critical offspring distribution $\mu$ with $\mu_1=0$ satisfying
 $(H_\theta)$ with $1<\theta\le2$, converge in distribution, for the Hausdorff topology on compact
 subsets of the closed disk, to a random lamination of the disk coded by the normalized excursion
 of the spectrally positive $\theta$-stable Lévy process (the Brownian triangulation at
@@ -26,12 +26,12 @@ $\theta=2$). The six results below are compared with a Mathlib-only statement fi
 
 | Paper | Lean | Statement |
 | --- | --- | --- |
-| Theorem 3.1, $\theta=2$ | `StableLaminations.theorem_3_1_brownian` | Boltzmann dissections converge in law to the Brownian lamination $L(\mathbf e)$ |
+| Theorem 3.1, $\theta=2$ | `StableLaminations.theorem_3_1_brownian` | along the sizes $n$ with $Z_n>0$, Boltzmann dissections converge in law to the Brownian lamination $L(\mathbf e)$ |
 | Theorem 3.1, $1<\theta<2$ | `StableLaminations.theorem_3_1_stable` | they converge in law to the $\theta$-stable lamination $L(X^{\mathrm{exc}})$ |
-| Theorem 4.5 | `StableLaminations.theorem_4_5` | the chord relations $\simeq^{X^{\mathrm{exc}}}$ (first return) and $\approx^{H^{\mathrm{exc}}}$ (height process) coincide almost surely |
-| Theorem 5.1, endpoints | `StableLaminations.theorem_5_1_endpoints` | almost surely the set $A$ of chord endpoints on the circle has Hausdorff dimension $1-1/\theta$ |
-| Theorem 5.1, lamination | `StableLaminations.theorem_5_1_lamination` | almost surely $\dim_H L(X^{\mathrm{exc}})=2-1/\theta$ |
-| Theorem 5.1, faces | `StableLaminations.theorem_5_1_faces` | for $1<\theta<2$, almost surely the closure of the union of the faces meets the circle in a set of dimension $1/\theta$ |
+| Theorem 4.5 | `StableLaminations.theorem_4_5` | for $1<\theta<2$, the chord relations $\simeq^{X^{\mathrm{exc}}}$ (first return) and $\approx^{H^{\mathrm{exc}}}$ (height process) coincide almost surely |
+| Theorem 5.1, endpoints | `StableLaminations.theorem_5_1_endpoints` | for $1<\theta\le2$, almost surely the set $A$ of endpoints of the chords coded by $\simeq^{X^{\mathrm{exc}}}$ (points $e^{-2i\pi s}$ with $s\simeq t$, $e^{-2i\pi t}\ne e^{-2i\pi s}$) has Hausdorff dimension $1-1/\theta$ |
+| Theorem 5.1, lamination | `StableLaminations.theorem_5_1_lamination` | for $1<\theta\le2$, almost surely $\dim_H L(X^{\mathrm{exc}})=2-1/\theta$ |
+| Theorem 5.1, faces | `StableLaminations.theorem_5_1_faces` | for $1<\theta<2$, almost surely, for every face $V$ of $L(X^{\mathrm{exc}})$ (a connected component of the closed disk minus the lamination), $\dim_H(\overline V\cap\mathbb S^1)=1/\theta$ |
 
 The other numbered results (all in
 [StatementsAux.lean](StableLaminations/StatementsAux.lean)), by paper number and Lean name in the

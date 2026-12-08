@@ -7,20 +7,23 @@ project:
     laminations of the disk" by Igor Kortchemski. A critical offspring
     distribution μ satisfying (H_θ), 1 < θ ≤ 2, codes Boltzmann random
     dissections of a polygon, which are laminations of the disk. Six results are
-    compared with a Mathlib-only statement file: the Boltzmann dissections
-    converge in distribution, for the Hausdorff topology on compact subsets of
-    the closed disk, to the Brownian lamination when θ = 2 and to the θ-stable
-    lamination coded by the normalized excursion of the spectrally positive
-    θ-stable Lévy process when 1 < θ < 2 (Theorem 3.1); the chord relations
+    compared with a Mathlib-only statement file: along the sizes n for which the
+    Boltzmann law is defined (Z_n > 0), the Boltzmann dissections converge in
+    distribution, for the Hausdorff topology on compact subsets of the closed
+    disk, to the Brownian lamination when θ = 2 and to the θ-stable lamination
+    coded by the normalized excursion of the spectrally positive θ-stable Lévy
+    process when 1 < θ < 2 (Theorem 3.1); for 1 < θ < 2, the chord relations
     defined by first return of the Lévy excursion and by its height process
-    coincide almost surely (Theorem 4.5); and, almost surely, the set of chord
-    endpoints on the circle has Hausdorff dimension 1 − 1/θ, the stable
-    lamination has Hausdorff dimension 2 − 1/θ, and the closure of the union of
-    its faces meets the circle in a set of dimension 1/θ when θ < 2 (Theorem
-    5.1). The repository also proves the other numbered statements, from the
-    polygon dissections and their coding by trees and paths (Section 1) to the
-    Brownian and stable laminations (Section 2), the approximation by jump
-    chords (Section 3) and the height process at jump times (Section 4).
+    coincide almost surely (Theorem 4.5); and, for 1 < θ ≤ 2, almost surely, the set
+    of endpoints of the chords coded by the first-return relation has Hausdorff
+    dimension 1 − 1/θ and the lamination has Hausdorff dimension 2 − 1/θ, and, when 1 < θ < 2, for every face V of the
+    lamination (a connected component of the closed disk minus the lamination)
+    the intersection of the closure of V with the unit circle has Hausdorff
+    dimension 1/θ (Theorem 5.1). The repository also proves the other numbered
+    statements, from the polygon dissections and their coding by trees and paths
+    (Section 1) to the Brownian and stable laminations (Section 2), the
+    approximation by jump chords (Section 3) and the height process at jump times
+    (Section 4).
   authors:
     - Igor Kortchemski
   license: Apache-2.0
@@ -68,11 +71,12 @@ status:
     facts used inside definitions, and the metric space instance of the
     Skorokhod space D, whose distance is fixed to the J1 distance by the
     additional compared theorem BGW.Skorokhod.dist_eq_j1Dist. The repository
-    proves all 56 Lean statements of the numbered results of the paper
+    proves 56 Lean statements: the other numbered results of the paper
     (Definitions 1.1 to 2.13, Propositions, Lemmas, Remarks 2.6, 2.8, 3.2, 4.3
-    and Theorem 3.3, as listed in FORMALIZATION_REPORT.md), together with the
-    two cases of (H_θ) of Section 1 and the almost sure identifications at
-    θ = 2 needed to read Theorems 3.1 and 5.1; remarks with no mathematical
+    and Theorem 3.3, as listed in FORMALIZATION_REPORT.md; 46 in
+    StatementsAux.lean) and the 10 of Statements.lean, which are the six
+    compared theorems, the two cases of (H_θ) of Section 1 and the almost sure
+    identifications at θ = 2 needed to read Theorems 3.1 and 5.1; remarks with no mathematical
     claim have no Lean statement.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -104,8 +108,9 @@ automation:
         Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.0.1. Statements
         were drafted, read back and audited by agents and approved by the
         author before proof work, then fixed. Every proof was checked against
-        these statements, and the proofs were re-audited by agents other than
-        their authors.
+        these statements, and the sealed proofs, except those listed in
+        FORMALIZATION_REPORT.md, were re-audited by agents other than their
+        authors.
       prompting_notes: >-
         Formalize every numbered statement of the paper, preserving hypotheses,
         quantifiers and boundary cases; when a printed statement or argument is
@@ -134,8 +139,11 @@ review:
   status: agent-audited; statements approved by the author; proofs kernel-checked, not human-reviewed
   notes: >-
     The statements had independent agent audits against the source and blind
-    read-backs of the main theorems, then the author's approval. Sealed proofs
-    were re-audited by agents other than their authors. A local run of the
+    read-backs of the main theorems, then the author's approval. The sealed
+    proofs of the main theorems and of most numbered results were re-audited by
+    agents other than their authors; the others, listed in
+    FORMALIZATION_REPORT.md, were only checked by the kernel against the frozen
+    statement. A local run of the
     Comparator tools (statement comparison, axiom check, leanchecker and NanoDa
     replay) passed, the official Palomar full mechanical preflight passed on
     release v1.0.1 (commit 3a440453df90b4281f7bf339be3b7a3584c8f159), and CI
