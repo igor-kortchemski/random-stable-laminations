@@ -1,2 +1,4 @@
-import StableLaminations.Statements
-import StableLaminations.StatementsAux
+module
+
+public import StableLaminations.Statements
+public import StableLaminations.StatementsAux
