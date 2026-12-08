@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/igor-kortchemski/random-stable-laminations/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/random-stable-laminations/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
-A local run of the Comparator tools (statement comparison, axiom check, `leanchecker` and NanoDa
-replay) on this repository passed; the official Palomar preflight has not been run. The CI badge
-above shows the build of the current `main`.
+The official Palomar full mechanical preflight passed on release `v1.0.1` (commit `3a44045`):
+Comparator ("Your solution is okay!"), Lean's kernel, con-ron and NanoDa accepted the solution. The
+CI badge above shows the build of the current `main`.
 
 Lean 4 formalization of *Random stable laminations of the disk* by Igor Kortchemski
 ([arXiv:1106.0271v4](https://arxiv.org/abs/1106.0271v4)), published in *Ann. Probab.* 42 (2014),

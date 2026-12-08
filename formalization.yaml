@@ -137,8 +137,9 @@ review:
     read-backs of the main theorems, then the author's approval. Sealed proofs
     were re-audited by agents other than their authors. A local run of the
     Comparator tools (statement comparison, axiom check, leanchecker and NanoDa
-    replay) passed; the official Palomar preflight has not been run; CI has not
-    run yet.
+    replay) passed, the official Palomar full mechanical preflight passed on
+    release v1.0.1 (commit 3a440453df90b4281f7bf339be3b7a3584c8f159), and CI
+    passes.
 alignment:
   namespace: StableLaminations
   statements:
