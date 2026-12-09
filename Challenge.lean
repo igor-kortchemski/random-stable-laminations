@@ -561,6 +561,31 @@ function on `[0,1]`. -/
 noncomputable def excLaw (θ : ℝ) : ProbabilityMeasure (D 1 ℝ × C(Set.Icc (0 : ℝ) 1, ℝ)) :=
   (unitExcursionLaw θ).map (excursionPair θ 1)
 
+/-- The normalized unit excursion measure has total mass one, so `unitExcursionLaw θ` is
+`unitExcursionMeasure θ` itself and not the fallback Dirac mass of `toProbOrJunk`. -/
+theorem isProbabilityMeasure_unitExcursionMeasure {θ : ℝ} (hθ : 1 < θ ∧ θ ≤ 2) :
+    IsProbabilityMeasure (unitExcursionMeasure θ) := by
+  sorry
+
+/-- The cutoff sequence `heightEps θ` used by `heightUniv` satisfies `IsUniversalHeightSeq`: the
+occupation-time approximations `heightApprox` converge along it, at rational times and at almost
+every time, under the stable law and the excursion laws. -/
+theorem isUniversalHeightSeq_heightEps {θ : ℝ} (hθ : 1 < θ ∧ θ ≤ 2) :
+    IsUniversalHeightSeq θ (heightEps θ) := by
+  sorry
+
+/-- Almost surely under the normalized excursion law, the height process of the excursion has a
+continuous version (`IsExcursionHeightVersion`); `excursionHeight` is then such a version. -/
+theorem ae_exists_isExcursionHeightVersion_unit {θ : ℝ} (hθ : 1 < θ ∧ θ ≤ 2) :
+    ∀ᵐ e ∂(unitExcursionLaw θ : Measure Excursion),
+      ∃ g : C(ℝ≥0, ℝ), IsExcursionHeightVersion θ e g := by
+  sorry
+
+/-- The pairing of an excursion with its continuous height process is measurable, so `excLaw` is
+a genuine image measure. -/
+theorem measurable_excursionPair (θ : ℝ) (T : ℝ≥0) : Measurable (excursionPair θ T) := by
+  sorry
+
 end BGW.StableTrees
 
 noncomputable def BGW.ContinuumTrees.Coding.intervalMin
@@ -843,10 +868,11 @@ local notation "compactsCStar" => @NonemptyCompacts ClosedDisk
     (@UniformSpace.toTopologicalSpace ℂ
       (@PseudoMetricSpace.toUniformSpace ℂ complexPseudoMetricCStar)))
 
-/-- Boltzmann law on dissections of the `n+1`-gon with weight `μ`: a random polygon dissection
-chosen with probability proportional to the product of the weights `μ` of its face degrees,
-viewed as a random lamination of the closed disk (`polygonDissectionCompact`). It requires the
-normalising constant `dissectionNormalizer μ n` to be positive. -/
+/-- Boltzmann law on dissections of the `(n+1)`-gon, viewed as compact subsets of the closed
+disk via `polygonDissectionCompact`. Sample a dissection `D` with probability `π(D) / Z_n`,
+where `π(D)` is the product over its faces of `μ (d - 1)` for a face of degree `d` (number
+of sides). The normalizer `Z_n = dissectionNormalizer μ n` is the sum of `π(D)` over all
+dissections of the `(n+1)`-gon and is assumed positive. -/
 def boltzmannDissectionLaw (μ : PMF ℕ) (n : ℕ) (h : 0 < dissectionNormalizer μ n) :
     ProbabilityMeasure compactsCStar :=
   letI : MeasurableSpace (PolygonDissection n) := ⊤
@@ -883,20 +909,27 @@ def faces (L : Set ℂ) : Set (Set ℂ) :=
   {V | ∃ z ∈ closedBallCStar \ L,
     V = @connectedComponentIn ℂ complexTopCStar (closedBallCStar \ L) z}
 
-/-- **Theorem 3.1** (`θ = 2`). Let `μ` satisfy `(H_2)` and let `q_k → ∞` be sizes for which the
-normalising constants are positive (admissible sizes). Then the Boltzmann dissection laws of sizes
-`q_k` (random laminations in the Hausdorff topology) converge weakly to the law of the Brownian
-triangulation `L(e)`, the image of the law of `X^exc` at `θ = 2` under `brownianLamination`. -/
+/-- **Theorem 3.1** (`θ = 2`). Let `μ` satisfy `(H_2)` and let `q_k → ∞`. At size `n = q_k`,
+sample a dissection `D` of the `(n+1)`-gon with probability `π(D) / Z_n`, where `π(D)` is
+the product over its faces of `μ (d - 1)` for a face with `d` sides. Here
+`Z_n = dissectionNormalizer μ n` is the sum of these product weights over all dissections
+of the `(n+1)`-gon and is assumed positive at each sampled size. The resulting lamination
+laws converge weakly in the Hausdorff topology to the law of the Brownian triangulation
+`L(e)`, the image of `levyExcLaw 2` under `brownianLamination`. -/
 theorem theorem_3_1_brownian {μ : PMF ℕ} (hH : HTheta μ 2) {q : ℕ → ℕ}
     (hq : Tendsto q atTop atTop) (hZ : ∀ k, 0 < dissectionNormalizer μ (q k)) :
     Tendsto (fun k => boltzmannDissectionLaw μ (q k) (hZ k)) atTop
       (𝓝 ((levyExcLaw 2).map brownianLamination)) := by
   sorry
 
-/-- **Theorem 3.1** (`1 < θ < 2`). Let `μ` satisfy `(H_θ)` and let `q_k → ∞` be admissible
-sizes. Then the Boltzmann dissection laws of sizes `q_k` converge weakly (Hausdorff topology) to
-the law of `L(X^exc)`, where `X^exc` is the normalized excursion of the `θ`-stable Lévy process
-and `L(·)` is the lamination coded by the relation `≃` (`cadlagCompacts`). -/
+/-- **Theorem 3.1** (`1 < θ < 2`). Let `μ` satisfy `(H_θ)` and let `q_k → ∞`. At size `n = q_k`,
+sample a dissection `D` of the `(n+1)`-gon with probability `π(D) / Z_n`, where `π(D)` is
+the product over its faces of `μ (d - 1)` for a face with `d` sides. Here
+`Z_n = dissectionNormalizer μ n` is the sum of these product weights over all dissections
+of the `(n+1)`-gon and is assumed positive at each sampled size. The resulting lamination
+laws converge weakly in the Hausdorff topology to the law of `L(X^exc)`, the image of the
+normalized `θ`-stable excursion law `levyExcLaw θ` under `cadlagCompacts`, where `L(·)` is
+the lamination coded by the relation `≃`. -/
 theorem theorem_3_1_stable {μ : PMF ℕ} {θ : ℝ} (hθ : 1 < θ ∧ θ < 2) (hH : HTheta μ θ)
     {q : ℕ → ℕ} (hq : Tendsto q atTop atTop) (hZ : ∀ k, 0 < dissectionNormalizer μ (q k)) :
     Tendsto (fun k => boltzmannDissectionLaw μ (q k) (hZ k)) atTop

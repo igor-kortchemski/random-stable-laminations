@@ -81,7 +81,12 @@ several typographical errors; no statement of Theorems 3.1, 4.5 or 5.1 is change
   importing only Mathlib. Its `sorry`s are deliberate holes, filled by
   [Solution.lean](Solution.lean): the six statements, construction facts used inside definitions,
   and the J1 metric instance of the Skorokhod space, which the compared theorem
-  `BGW.Skorokhod.dist_eq_j1Dist` pins to the J1 distance.
+  `BGW.Skorokhod.dist_eq_j1Dist` pins to the J1 distance. Four more compared theorems make the
+  laws of Theorem 4.5 well defined: the normalized excursion measure has mass one
+  (`isProbabilityMeasure_unitExcursionMeasure`), the cutoffs of the height process converge
+  (`isUniversalHeightSeq_heightEps`), the height process has a continuous version almost surely
+  (`ae_exists_isExcursionHeightVersion_unit`) and the excursion–height pairing is measurable
+  (`measurable_excursionPair`).
 - [Statements.lean](StableLaminations/Statements.lean) and
   [StatementsAux.lean](StableLaminations/StatementsAux.lean): the main results and the other
   numbered results.
